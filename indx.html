@@ -1,0 +1,735 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>人體結構與姿勢手繪練習｜115 學年度自主學習紀錄</title>
+  <!-- 載入 Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- 載入繁體中文黑體字型 -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700;900&display=swap" rel="stylesheet" />
+
+  <style>
+    /* 基本字型與原稿紙方格背景 */
+    body {
+      font-family: 'Noto Sans TC', system-ui, -apple-system, sans-serif;
+      color: #18181B;
+      background-color: #FFFFFF;
+      background-image:
+        linear-gradient(to right, #E2E8F0 1px, transparent 1px),
+        linear-gradient(to bottom, #E2E8F0 1px, transparent 1px);
+      background-size: 28px 28px;
+      scroll-behavior: smooth;
+    }
+
+    /* 漫畫網點裝飾背景 */
+    .halftone-bg {
+      background-image: radial-gradient(#CBD5E1 1.5px, transparent 1.5px);
+      background-size: 12px 12px;
+    }
+
+    /* 漫畫分鏡框與硬朗偏移陰影 */
+    .manga-box {
+      border: 2.5px solid #18181B;
+      box-shadow: 4px 4px 0 #18181B;
+      transition: transform 0.15s ease, box-shadow 0.15s ease;
+    }
+
+    .manga-box-lg {
+      border: 3px solid #18181B;
+      box-shadow: 6px 6px 0 #18181B;
+    }
+
+    .manga-btn {
+      border: 2.5px solid #18181B;
+      box-shadow: 3px 3px 0 #18181B;
+      transition: transform 0.12s ease, box-shadow 0.12s ease, background-color 0.15s ease;
+    }
+
+    .manga-btn:hover {
+      transform: translate(-1px, -1px);
+      box-shadow: 4px 4px 0 #18181B;
+    }
+
+    .manga-btn:active {
+      transform: translate(2px, 2px);
+      box-shadow: 1px 1px 0 #18181B;
+    }
+
+    .manga-card:hover {
+      transform: translate(-2px, -2px);
+      box-shadow: 6px 6px 0 #18181B;
+    }
+
+    /* 貼紙斜角標籤 */
+    .sticker {
+      border: 2px solid #18181B;
+      box-shadow: 2px 2px 0 #18181B;
+    }
+
+    /* 隱藏捲軸但保留功能（手機版頁籤列） */
+    .no-scrollbar::-webkit-scrollbar {
+      display: none;
+    }
+    .no-scrollbar {
+      -ms-overflow-style: none;
+      scrollbar-width: none;
+    }
+
+    /* 前後對比滑桿容器 */
+    .compare-container {
+      position: relative;
+      overflow: hidden;
+      user-select: none;
+      touch-action: none;
+    }
+
+    .compare-overlay {
+      position: absolute;
+      inset: 0;
+      overflow: hidden;
+    }
+
+    .compare-handle {
+      position: absolute;
+      top: 0;
+      bottom: 0;
+      width: 4px;
+      background-color: #18181B;
+      cursor: ew-resize;
+      z-index: 20;
+    }
+
+    .compare-knob {
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+      width: 42px;
+      height: 42px;
+      background-color: #FACC15;
+      border: 3px solid #18181B;
+      box-shadow: 2px 2px 0 #18181B;
+      border-radius: 9999px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 900;
+      font-size: 16px;
+    }
+  </style>
+</head>
+<body class="min-h-screen flex flex-col">
+
+  <!-- ================= 1. 頂部導覽列 (Navbar) ================= -->
+  <header class="sticky top-0 z-40 bg-white/95 backdrop-blur border-b-[3px] border-[#18181B]">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between gap-4">
+      <!-- 左側品牌 -->
+      <a href="#top" class="flex items-center gap-2.5 group">
+        <span class="bg-[#2563EB] text-white font-black text-sm px-2.5 py-1 sticker rounded-md tracking-wider group-hover:-rotate-2 transition-transform">
+          115
+        </span>
+        <span class="font-black text-lg sm:text-xl tracking-tight text-[#18181B]">
+          MANGA STUDY <span class="text-[#2563EB]">115</span>
+        </span>
+      </a>
+
+      <!-- 右側快速連結 (桌面版) -->
+      <nav class="hidden md:flex items-center gap-2">
+        <a href="#about" class="px-3 py-1.5 font-bold text-sm rounded-lg hover:bg-[#F4F6F9] transition-colors">關於計畫</a>
+        <a href="#journey" class="px-3 py-1.5 font-bold text-sm rounded-lg hover:bg-[#F4F6F9] transition-colors">18週進度</a>
+        <a href="#compare" class="px-3 py-1.5 font-bold text-sm rounded-lg hover:bg-[#F4F6F9] transition-colors">前後對比</a>
+        <a href="#portfolio" class="ml-1 px-4 py-1.5 font-black text-sm bg-[#FACC15] rounded-lg manga-btn">作品集</a>
+      </nav>
+
+      <!-- 手機版漢堡按鈕 -->
+      <button id="mobileMenuBtn" aria-label="開啟選單" class="md:hidden p-2 rounded-lg bg-white manga-btn">
+        <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h16" />
+        </svg>
+      </button>
+    </div>
+
+    <!-- 手機版下拉選單 -->
+    <div id="mobileMenu" class="hidden md:hidden bg-white border-t-2 border-[#18181B] px-4 py-3 space-y-2">
+      <a href="#about" class="block px-3 py-2 font-bold rounded-lg hover:bg-[#F4F6F9]">關於計畫</a>
+      <a href="#journey" class="block px-3 py-2 font-bold rounded-lg hover:bg-[#F4F6F9]">18週進度</a>
+      <a href="#compare" class="block px-3 py-2 font-bold rounded-lg hover:bg-[#F4F6F9]">前後對比</a>
+      <a href="#portfolio" class="block px-3 py-2 font-black text-center bg-[#FACC15] rounded-lg manga-btn">作品集</a>
+    </div>
+  </header>
+
+  <main id="top" class="flex-grow">
+
+    <!-- ================= 2. 首頁橫幅 (Hero Section) ================= -->
+    <section class="max-w-6xl mx-auto px-4 sm:px-6 pt-10 pb-14 md:pt-16 md:pb-20">
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10 items-center">
+        <!-- 左側文字區 -->
+        <div class="lg:col-span-7 space-y-5">
+          <div class="flex flex-wrap items-center gap-2.5">
+            <span class="inline-block bg-[#FACC15] text-[#18181B] font-black text-xs sm:text-sm px-3 py-1 rounded-full sticker -rotate-1">
+              115 學年度自主學習紀錄
+            </span>
+            <span class="inline-block bg-white text-[#2563EB] font-bold text-xs sm:text-sm px-3 py-1 rounded-full sticker">
+              自主學習創作者 / Studio
+            </span>
+          </div>
+
+          <h1 class="text-4xl sm:text-5xl lg:text-6xl font-black leading-[1.15] tracking-tight">
+            人體結構與姿勢<br />
+            <span class="relative inline-block mt-1">
+              <span class="relative z-10 text-[#2563EB]">手繪練習</span>
+              <span class="absolute left-0 bottom-1 w-full h-3 sm:h-4 bg-[#FACC15] -z-0"></span>
+            </span>
+          </h1>
+
+          <p class="text-base sm:text-lg font-medium text-zinc-700 max-w-xl leading-relaxed bg-white/80 p-3 rounded-xl border-2 border-[#18181B]">
+            從零開始的動漫人物比例、骨架與動態探索紀錄。透過 18 週的系統性觀察、臨摹、幾何概括與原創角色實作，見證每一筆線條的成長。
+          </p>
+
+          <!-- 快速行動按鈕 -->
+          <div class="flex flex-wrap gap-3 pt-2">
+            <a href="#journey" class="px-6 py-3 bg-[#2563EB] text-white font-black text-sm sm:text-base rounded-xl manga-btn inline-flex items-center gap-2">
+              瀏覽 18 週進度
+              <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="3" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7" />
+              </svg>
+            </a>
+            <a href="#compare" class="px-6 py-3 bg-white text-[#18181B] font-black text-sm sm:text-base rounded-xl manga-btn inline-flex items-center gap-2">
+              查看進步對比
+              <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M8 7h12m0 0l-4-4m4 4l-4 4m0 6H4m0 0l4 4m-4-4l4-4" />
+              </svg>
+            </a>
+          </div>
+        </div>
+
+        <!-- 右側漫畫分鏡框代表作佔位卡 -->
+        <div class="lg:col-span-5">
+          <div class="bg-white rounded-2xl p-4 manga-box-lg relative">
+            <!-- 漫畫分鏡角落貼紙 -->
+            <span class="absolute -top-3.5 -right-3 bg-[#2563EB] text-white font-black text-xs px-3 py-1 rounded-md sticker rotate-3">
+              FEATURED SKETCH
+            </span>
+
+            <!-- 分鏡內框 (SVG 人體骨架與動漫草圖意象) -->
+            <div class="border-[2.5px] border-[#18181B] rounded-xl bg-[#F4F6F9] halftone-bg aspect-[4/3] flex items-center justify-center p-4 overflow-hidden relative">
+              <!-- 左上角分鏡編號 -->
+              <span class="absolute top-2.5 left-2.5 bg-white border-2 border-[#18181B] px-2 py-0.5 text-[11px] font-black rounded">
+                FIG. 01
+              </span>
+
+              <!-- 簡潔 SVG 人體骨架動態草圖 -->
+              <svg viewBox="0 0 260 200" class="w-full h-full max-w-[280px]" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <!-- 動作線 (Line of Action) -->
+                <path d="M150 18 C 128 65, 118 115, 92 182" stroke="#2563EB" stroke-width="2.5" stroke-dasharray="5 5" />
+                <!-- 頭與十字輔助線 -->
+                <ellipse cx="145" cy="40" rx="16" ry="20" transform="rotate(-12 145 40)" fill="#FFFFFF" stroke="#18181B" stroke-width="2.5" />
+                <path d="M132 37 Q145 41 159 34" stroke="#2563EB" stroke-width="1.5" />
+                <path d="M148 21 Q143 40 140 59" stroke="#2563EB" stroke-width="1.5" />
+                <!-- 頸部 -->
+                <line x1="140" y1="59" x2="136" y2="70" stroke="#18181B" stroke-width="3" />
+                <!-- 胸腔幾何方塊 -->
+                <path d="M114 74 L158 68 L150 105 L118 108 Z" fill="#FFFFFF" stroke="#18181B" stroke-width="2.5" />
+                <!-- 骨盆幾何形體 -->
+                <path d="M116 116 L146 113 L142 135 L110 132 Z" fill="#FACC15" fill-opacity="0.35" stroke="#18181B" stroke-width="2.5" />
+                <!-- 脊椎中線 -->
+                <line x1="136" y1="70" x2="128" y2="122" stroke="#18181B" stroke-width="2" />
+                <!-- 左手臂 (舉起動態) -->
+                <circle cx="114" cy="76" r="5" fill="#2563EB" stroke="#18181B" stroke-width="2" />
+                <line x1="111" y1="79" x2="82" y2="95" stroke="#18181B" stroke-width="3" stroke-linecap="round" />
+                <circle cx="82" cy="95" r="4" fill="#FFFFFF" stroke="#18181B" stroke-width="2" />
+                <line x1="82" y1="95" x2="58" y2="76" stroke="#18181B" stroke-width="3" stroke-linecap="round" />
+                <!-- 右手臂 -->
+                <circle cx="158" cy="71" r="5" fill="#2563EB" stroke="#18181B" stroke-width="2" />
+                <line x1="160" y1="75" x2="188" y2="100" stroke="#18181B" stroke-width="3" stroke-linecap="round" />
+                <circle cx="188" cy="100" r="4" fill="#FFFFFF" stroke="#18181B" stroke-width="2" />
+                <line x1="188" y1="100" x2="210" y2="124" stroke="#18181B" stroke-width="3" stroke-linecap="round" />
+                <!-- 左腿 -->
+                <circle cx="116" cy="130" r="5" fill="#2563EB" stroke="#18181B" stroke-width="2" />
+                <line x1="114" y1="134" x2="96" y2="162" stroke="#18181B" stroke-width="3.2" stroke-linecap="round" />
+                <circle cx="96" cy="162" r="4" fill="#FFFFFF" stroke="#18181B" stroke-width="2" />
+                <line x1="96" y1="162" x2="72" y2="185" stroke="#18181B" stroke-width="3.2" stroke-linecap="round" />
+                <!-- 右腿 -->
+                <circle cx="138" cy="132" r="5" fill="#2563EB" stroke="#18181B" stroke-width="2" />
+                <line x1="140" y1="136" x2="162" y2="160" stroke="#18181B" stroke-width="3.2" stroke-linecap="round" />
+                <circle cx="162" cy="160" r="4" fill="#FFFFFF" stroke="#18181B" stroke-width="2" />
+                <line x1="162" y1="160" x2="152" y2="188" stroke="#18181B" stroke-width="3.2" stroke-linecap="round" />
+                <!-- 標註文字 -->
+                <text x="172" y="42" fill="#2563EB" font-size="11" font-weight="900">動作線</text>
+                <text x="20" y="65" fill="#18181B" font-size="10" font-weight="700">幾何概括</text>
+              </svg>
+            </div>
+
+            <div class="mt-3 flex items-center justify-between text-xs font-bold">
+              <span class="text-zinc-600">骨架比例 × 動作線草圖</span>
+              <span class="text-[#2563EB]">18 Weeks Journey →</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= 3. 關於計畫 (About Section) ================= -->
+    <section id="about" class="max-w-6xl mx-auto px-4 sm:px-6 py-12 sm:py-16">
+      <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-8">
+        <div>
+          <span class="inline-block bg-[#2563EB] text-white font-black text-xs px-2.5 py-0.5 rounded sticker mb-2">
+            ABOUT PROJECT
+          </span>
+          <h2 class="text-3xl sm:text-4xl font-black tracking-tight">關於本計畫</h2>
+        </div>
+        <p class="text-sm font-bold text-zinc-600 bg-white px-3 py-1.5 rounded-lg border-2 border-[#18181B]">
+          相關領域：藝術／手繪與動漫人物結構
+        </p>
+      </div>
+
+      <!-- 研究動機與研究方法 (雙欄) -->
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-6 mb-8">
+        <div class="bg-white rounded-2xl p-6 manga-box">
+          <div class="flex items-center gap-2 mb-3">
+            <span class="w-7 h-7 rounded-md bg-[#FACC15] border-2 border-[#18181B] flex items-center justify-center font-black text-sm">
+              01
+            </span>
+            <h3 class="text-xl font-black">研究動機</h3>
+          </div>
+          <p class="text-zinc-700 font-medium leading-relaxed">
+            我對手繪及動漫人物繪畫有興趣，想利用自主學習，有系統地提升自己在人體結構、比例與姿勢方面的繪畫能力，將腦海中的動態畫面更準確地表現於紙上。
+          </p>
+        </div>
+
+        <div class="bg-white rounded-2xl p-6 manga-box">
+          <div class="flex items-center gap-2 mb-3">
+            <span class="w-7 h-7 rounded-md bg-[#2563EB] text-white border-2 border-[#18181B] flex items-center justify-center font-black text-sm">
+              02
+            </span>
+            <h3 class="text-xl font-black">研究方法與工具</h3>
+          </div>
+          <p class="text-zinc-700 font-medium leading-relaxed mb-3">
+            透過圖像觀察、臨摹及實際練習，逐步學習人體比例與動態表現，並記錄每週練習過程與比較作品。
+          </p>
+          <div class="flex flex-wrap gap-2">
+            <span class="text-xs font-bold bg-[#F4F6F9] border-2 border-[#18181B] px-2.5 py-1 rounded-md">手繪用具</span>
+            <span class="text-xs font-bold bg-[#F4F6F9] border-2 border-[#18181B] px-2.5 py-1 rounded-md">平板電腦</span>
+            <span class="text-xs font-bold bg-[#F4F6F9] border-2 border-[#18181B] px-2.5 py-1 rounded-md">手機拍照紀錄</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- 四大研究目的卡片 -->
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
+        <div class="bg-white rounded-xl p-5 manga-box manga-card">
+          <span class="inline-block bg-[#FACC15] border-2 border-[#18181B] font-black text-xs px-2 py-0.5 rounded mb-3">目的 01</span>
+          <h4 class="font-black text-lg leading-snug">認識動漫人物的人體結構與比例</h4>
+        </div>
+        <div class="bg-white rounded-xl p-5 manga-box manga-card">
+          <span class="inline-block bg-[#FACC15] border-2 border-[#18181B] font-black text-xs px-2 py-0.5 rounded mb-3">目的 02</span>
+          <h4 class="font-black text-lg leading-snug">練習繪製不同姿勢與動態的人物</h4>
+        </div>
+        <div class="bg-white rounded-xl p-5 manga-box manga-card">
+          <span class="inline-block bg-[#FACC15] border-2 border-[#18181B] font-black text-xs px-2 py-0.5 rounded mb-3">目的 03</span>
+          <h4 class="font-black text-lg leading-snug">透過作品比較，找出需要改進之處</h4>
+        </div>
+        <div class="bg-white rounded-xl p-5 manga-box manga-card">
+          <span class="inline-block bg-[#FACC15] border-2 border-[#18181B] font-black text-xs px-2 py-0.5 rounded mb-3">目的 04</span>
+          <h4 class="font-black text-lg leading-snug">完成手繪作品集與研究報告</h4>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= 4. 18 週自主學習時間軸 (Learning Journey) ================= -->
+    <section id="journey" class="max-w-6xl mx-auto px-4 sm:px-6 py-12 sm:py-16">
+      <div class="mb-6">
+        <span class="inline-block bg-[#FACC15] text-[#18181B] font-black text-xs px-2.5 py-0.5 rounded sticker mb-2">
+          LEARNING JOURNEY
+        </span>
+        <h2 class="text-3xl sm:text-4xl font-black tracking-tight">18 週自主學習時間軸</h2>
+        <p class="text-zinc-600 font-medium mt-1">切換下方階段頁籤，檢視每週的練習目標與紀錄。</p>
+      </div>
+
+      <!-- 篩選頁籤 -->
+      <div id="stageTabs" class="flex gap-2.5 overflow-x-auto pb-3 mb-6 no-scrollbar">
+        <button data-stage="all" class="stage-tab whitespace-nowrap px-4 py-2 rounded-xl font-black text-sm manga-btn bg-[#2563EB] text-white">
+          全部 (18)
+        </button>
+        <button data-stage="1" class="stage-tab whitespace-nowrap px-4 py-2 rounded-xl font-black text-sm manga-btn bg-white text-[#18181B]">
+          階段一：基礎結構 (W1-9)
+        </button>
+        <button data-stage="2" class="stage-tab whitespace-nowrap px-4 py-2 rounded-xl font-black text-sm manga-btn bg-white text-[#18181B]">
+          階段二：動態突破 (W10-13)
+        </button>
+        <button data-stage="3" class="stage-tab whitespace-nowrap px-4 py-2 rounded-xl font-black text-sm manga-btn bg-white text-[#18181B]">
+          階段三：原創角色 (W14-16)
+        </button>
+        <button data-stage="4" class="stage-tab whitespace-nowrap px-4 py-2 rounded-xl font-black text-sm manga-btn bg-white text-[#18181B]">
+          階段四：整合完稿 (W17-18)
+        </button>
+      </div>
+
+      <!-- 18 週分鏡卡片網格 (由 JS 動態渲染) -->
+      <div id="weeksGrid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6"></div>
+    </section>
+
+    <!-- ================= 5. 進步對比區 (Before & After) ================= -->
+    <section id="compare" class="max-w-5xl mx-auto px-4 sm:px-6 py-12 sm:py-16">
+      <div class="text-center mb-8">
+        <span class="inline-block bg-[#2563EB] text-white font-black text-xs px-2.5 py-0.5 rounded sticker mb-2">
+          BEFORE &amp; AFTER
+        </span>
+        <h2 class="text-3xl sm:text-4xl font-black tracking-tight">進步對比滑桿</h2>
+        <p class="text-zinc-600 font-medium mt-2">
+          左右拖曳中間黃色按鈕，比較初始能力測試與修正完稿後的結構差異。
+        </p>
+      </div>
+
+      <div class="bg-white rounded-2xl p-4 sm:p-6 manga-box-lg">
+        <!-- 滑動對比容器 -->
+        <div id="compareContainer" class="compare-container w-full aspect-[16/10] sm:aspect-[16/9] rounded-xl border-[2.5px] border-[#18181B] bg-[#F4F6F9]">
+
+          <!-- 底層：右邊 (Week 12/18 修正完稿) -->
+          <div class="absolute inset-0 bg-[#EEF2FF] halftone-bg flex items-center justify-center p-4">
+            <svg viewBox="0 0 600 340" class="w-full h-full max-h-[340px]" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <!-- 動態速度線 -->
+              <path d="M50 30 L550 10 M40 90 L560 70 M60 280 L540 260" stroke="#93C5FD" stroke-width="2" opacity="0.7" />
+              <!-- 動感動作線 -->
+              <path d="M320 40 C 295 110, 290 190, 260 300" stroke="#2563EB" stroke-width="2.5" stroke-dasharray="6 6" />
+              <!-- 頭與動漫髮型輪廓 -->
+              <ellipse cx="305" cy="75" rx="26" ry="30" transform="rotate(-6 305 75)" fill="#FFFFFF" stroke="#18181B" stroke-width="3" />
+              <path d="M276 68 Q305 32 336 62 L344 82 L328 74 L322 92 L308 78 L294 90 L286 74 Z" fill="#2563EB" stroke="#18181B" stroke-width="2.5" />
+              <!-- 眼神與微笑 -->
+              <path d="M294 82 Q300 78 305 82 M314 81 Q320 77 325 81" stroke="#18181B" stroke-width="2.5" stroke-linecap="round" />
+              <!-- 比例均衡的軀幹與服裝 -->
+              <path d="M268 122 L338 118 L328 196 L276 198 Z" fill="#FFFFFF" stroke="#18181B" stroke-width="3" />
+              <path d="M268 122 L304 148 L338 118" stroke="#18181B" stroke-width="2.5" />
+              <rect x="275" y="188" width="54" height="14" fill="#FACC15" stroke="#18181B" stroke-width="2.5" />
+              <!-- 左臂動態 -->
+              <path d="M268 126 L218 148 L192 112" stroke="#18181B" stroke-width="14" stroke-linecap="round" stroke-linejoin="round" />
+              <path d="M268 126 L218 148 L192 112" stroke="#FFFFFF" stroke-width="8" stroke-linecap="round" stroke-linejoin="round" />
+              <!-- 右臂動態 -->
+              <path d="M338 122 L386 156 L418 188" stroke="#18181B" stroke-width="14" stroke-linecap="round" stroke-linejoin="round" />
+              <path d="M338 122 L386 156 L418 188" stroke="#FFFFFF" stroke-width="8" stroke-linecap="round" stroke-linejoin="round" />
+              <!-- 雙腿動態平衡 -->
+              <path d="M286 202 L262 258 L228 308" stroke="#18181B" stroke-width="16" stroke-linecap="round" stroke-linejoin="round" />
+              <path d="M286 202 L262 258 L228 308" stroke="#FFFFFF" stroke-width="10" stroke-linecap="round" stroke-linejoin="round" />
+              <path d="M320 202 L348 256 L362 310" stroke="#18181B" stroke-width="16" stroke-linecap="round" stroke-linejoin="round" />
+              <path d="M320 202 L348 256 L362 310" stroke="#FFFFFF" stroke-width="10" stroke-linecap="round" stroke-linejoin="round" />
+              <!-- 標註 -->
+              <text x="360" y="75" fill="#2563EB" font-size="15" font-weight="900">✓ 比例均衡</text>
+              <text x="360" y="98" fill="#18181B" font-size="13" font-weight="700">✓ 動作線流暢自然</text>
+            </svg>
+            <span class="absolute bottom-3 right-3 bg-[#2563EB] text-white font-black text-xs sm:text-sm px-3 py-1 rounded-md sticker">
+              Week 12/18 修正完稿
+            </span>
+          </div>
+
+          <!-- 上層：左邊 (Week 1 初始測試) -->
+          <div id="compareOverlay" class="compare-overlay bg-[#F4F6F9] flex items-center justify-center p-4" style="clip-path: inset(0 50% 0 0);">
+            <svg viewBox="0 0 600 340" class="w-full h-full max-h-[340px]" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <!-- 較僵硬的直線參考 -->
+              <line x1="300" y1="25" x2="300" y2="320" stroke="#CBD5E1" stroke-width="2" stroke-dasharray="4 4" />
+              <!-- 初始比例略失衡的草圖 -->
+              <circle cx="300" cy="82" r="36" fill="#FFFFFF" stroke="#52525B" stroke-width="2.5" stroke-dasharray="6 3" />
+              <path d="M262 126 L338 126 L330 204 L270 204 Z" fill="#FFFFFF" stroke="#52525B" stroke-width="2.5" stroke-dasharray="6 3" />
+              <!-- 僵硬垂直四肢 -->
+              <line x1="262" y1="130" x2="238" y2="215" stroke="#52525B" stroke-width="4" stroke-linecap="round" />
+              <line x1="338" y1="130" x2="362" y2="215" stroke="#52525B" stroke-width="4" stroke-linecap="round" />
+              <line x1="282" y1="204" x2="276" y2="308" stroke="#52525B" stroke-width="4" stroke-linecap="round" />
+              <line x1="318" y1="204" x2="324" y2="308" stroke="#52525B" stroke-width="4" stroke-linecap="round" />
+              <!-- 疑問標註 -->
+              <text x="140" y="90" fill="#52525B" font-size="14" font-weight="800">? 頭部比例偏大</text>
+              <text x="130" y="190" fill="#52525B" font-size="14" font-weight="800">? 站姿與四肢較僵硬</text>
+            </svg>
+            <span class="absolute bottom-3 left-3 bg-[#FACC15] text-[#18181B] font-black text-xs sm:text-sm px-3 py-1 rounded-md sticker">
+              Week 1 初始測試
+            </span>
+          </div>
+
+          <!-- 拖曳手把 -->
+          <div id="compareHandle" class="compare-handle" style="left: 50%;">
+            <div class="compare-knob">↔</div>
+          </div>
+        </div>
+
+        <p class="text-center text-xs sm:text-sm font-bold text-zinc-500 mt-4">
+          小提示：日後發布到 GitHub 時，只需將上方 SVG 替換成自己的手繪照片即可！
+        </p>
+      </div>
+    </section>
+
+    <!-- ================= 6. 成果總覽與研究報告 (Portfolio & Report) ================= -->
+    <section id="portfolio" class="max-w-6xl mx-auto px-4 sm:px-6 py-12 sm:py-16">
+      <div class="mb-6">
+        <span class="inline-block bg-[#FACC15] text-[#18181B] font-black text-xs px-2.5 py-0.5 rounded sticker mb-2">
+          PORTFOLIO &amp; REPORT
+        </span>
+        <h2 class="text-3xl sm:text-4xl font-black tracking-tight">成果總覽與研究報告</h2>
+      </div>
+
+      <!-- 3 個成果頁籤 -->
+      <div class="flex flex-wrap gap-3 mb-8">
+        <button data-tab="gallery" class="result-tab px-5 py-2.5 rounded-xl font-black text-sm manga-btn bg-[#2563EB] text-white">
+          手繪作品集
+        </button>
+        <button data-tab="report" class="result-tab px-5 py-2.5 rounded-xl font-black text-sm manga-btn bg-white text-[#18181B]">
+          研究報告摘要
+        </button>
+        <button data-tab="reflection" class="result-tab px-5 py-2.5 rounded-xl font-black text-sm manga-btn bg-white text-[#18181B]">
+          學習紀錄心得
+        </button>
+      </div>
+
+      <!-- 頁籤內容 1：手繪作品集 (網格畫廊 + 點擊放大 Lightbox) -->
+      <div id="tab-gallery" class="result-panel grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6"></div>
+
+      <!-- 頁籤內容 2：研究報告摘要 -->
+      <div id="tab-report" class="result-panel hidden bg-white rounded-2xl p-6 sm:p-8 manga-box space-y-6">
+        <h3 class="text-2xl font-black border-b-2 border-[#18181B] pb-3">研究報告摘要</h3>
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-5">
+          <div class="bg-[#F4F6F9] rounded-xl p-5 border-2 border-[#18181B]">
+            <span class="text-xs font-black bg-[#FACC15] px-2 py-0.5 rounded border-2 border-[#18181B]">發現 01</span>
+            <h4 class="font-black text-lg mt-2 mb-1">幾何概括降低繪畫難度</h4>
+            <p class="text-sm text-zinc-700 leading-relaxed">
+              將複雜的人體拆解為球體、方塊與圓柱後，更容易抓準胸腔與骨盆的立體角度，不再只是平面堆疊。
+            </p>
+          </div>
+          <div class="bg-[#F4F6F9] rounded-xl p-5 border-2 border-[#18181B]">
+            <span class="text-xs font-black bg-[#FACC15] px-2 py-0.5 rounded border-2 border-[#18181B]">發現 02</span>
+            <h4 class="font-black text-lg mt-2 mb-1">動作線決定人物生命力</h4>
+            <p class="text-sm text-zinc-700 leading-relaxed">
+              先畫出一條流暢的動作線（Line of Action），再補上骨架與關節，能有效改善初期姿勢僵硬的問題。
+            </p>
+          </div>
+          <div class="bg-[#F4F6F9] rounded-xl p-5 border-2 border-[#18181B]">
+            <span class="text-xs font-black bg-[#FACC15] px-2 py-0.5 rounded border-2 border-[#18181B]">發現 03</span>
+            <h4 class="font-black text-lg mt-2 mb-1">前後比較加速修正錯誤</h4>
+            <p class="text-sm text-zinc-700 leading-relaxed">
+              在第 12 週回頭重繪前期問題較明顯的作品，透過並排對比，更能清楚看見比例與關節連接的進步。
+            </p>
+          </div>
+        </div>
+      </div>
+
+      <!-- 頁籤內容 3：學習紀錄心得 -->
+      <div id="tab-reflection" class="result-panel hidden bg-white rounded-2xl p-6 sm:p-8 manga-box space-y-4">
+        <h3 class="text-2xl font-black border-b-2 border-[#18181B] pb-3">學習紀錄心得</h3>
+        <p class="text-zinc-700 font-medium leading-relaxed">
+          在這 18 週的自主學習歷程中，我從一開始不看教學、對比例與關節位置感到茫然，逐步建立起「先動作線 → 再骨架比例 → 接著幾何形體 → 最後細節整理」的繪畫流程。
+        </p>
+        <p class="text-zinc-700 font-medium leading-relaxed">
+          最令我有成就感的是進入原創角色設計的階段，能將前面練習的頭頸連接、手臂彎曲與腿部動態整合在一起，並賦予角色多樣的姿勢與表情。未來我也會持續維持觀察與速寫的習慣，挑戰更複雜的透視與服裝皺褶表現！
+        </p>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- ================= 7. 頁尾 (Footer) ================= -->
+  <footer class="mt-10 bg-white border-t-[3px] border-[#18181B] py-8">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 text-center">
+      <p class="font-black text-sm sm:text-base text-[#18181B]">
+        115 學年度自主學習專題紀錄｜本網站內容為個人練習紀錄，僅供學習交流參考
+      </p>
+    </div>
+  </footer>
+
+  <!-- ================= 作品集放大檢視 (Lightbox Modal) ================= -->
+  <div id="lightboxModal" class="hidden fixed inset-0 z-50 bg-black/75 flex items-center justify-center p-4">
+    <div class="bg-white rounded-2xl max-w-2xl w-full p-4 sm:p-6 manga-box-lg relative">
+      <button id="closeLightbox" aria-label="關閉視窗" class="absolute -top-3.5 -right-3.5 w-10 h-10 bg-[#FACC15] rounded-full font-black text-lg manga-btn flex items-center justify-center">
+        ✕
+      </button>
+      <div id="lightboxImage" class="border-[2.5px] border-[#18181B] rounded-xl bg-[#F4F6F9] halftone-bg aspect-[4/3] flex items-center justify-center p-6 mb-4"></div>
+      <div class="flex flex-wrap items-center justify-between gap-2">
+        <div>
+          <span id="lightboxTag" class="inline-block bg-[#2563EB] text-white text-xs font-black px-2.5 py-0.5 rounded sticker mb-1"></span>
+          <h4 id="lightboxTitle" class="text-xl font-black"></h4>
+        </div>
+        <p id="lightboxDesc" class="text-sm font-medium text-zinc-600"></p>
+      </div>
+    </div>
+  </div>
+
+  <!-- ================= JavaScript 互動邏輯 ================= -->
+  <script>
+    // 1. 18 週自主學習資料 (依計畫書規劃)
+    const weeksData = [
+      { week: 'W1', stage: '1', title: '初始能力測試', desc: '不看教學，先畫一張完整的動漫人物全身圖，記錄目前遇到的困難。' },
+      { week: 'W2', stage: '1', title: '人體比例練習', desc: '觀察頭部、軀幹、手臂與腿部的比例，練習簡單的人體全身草圖。' },
+      { week: 'W3', stage: '1', title: '人體骨架練習', desc: '用線條標示頭部、脊椎、肩膀、骨盆與四肢關節的位置。' },
+      { week: 'W4', stage: '1', title: '幾何形體練習', desc: '用球體、方塊及圓柱概括頭部、胸腔、骨盆與四肢。' },
+      { week: 'W5', stage: '1', title: '頭部與頸部連接', desc: '練習頭部、頸部、肩膀的基本比例與連接方式。' },
+      { week: 'W6', stage: '1', title: '軀幹結構練習', desc: '練習胸腔、腰部與骨盆的形狀及相對位置。' },
+      { week: 'W7', stage: '1', title: '手臂結構練習', desc: '觀察肩膀、上臂、前臂與手肘的位置，練習不同彎曲角度。' },
+      { week: 'W8', stage: '1', title: '腿部結構練習', desc: '觀察大腿、膝蓋、小腿與腳掌的連接方式，練習不同腿部姿勢。' },
+      { week: 'W9', stage: '1', title: '全身結構整合', desc: '將頭部、軀幹及四肢組合成完整人物，檢查比例與關節位置。' },
+      { week: 'W10', stage: '2', title: '各種姿勢練習', desc: '臨摹坐姿、行走與跑步與正面、側面及斜向站立的動漫人物。' },
+      { week: 'W11', stage: '2', title: '動作線練習', desc: '先用一條主要動作線表現人物的方向，再補上骨架與身體形體。' },
+      { week: 'W12', stage: '2', title: '人體結構修正', desc: '從前期作品挑選比例或結構問題較明顯的圖，重新繪製並比較差異。' },
+      { week: 'W13', stage: '2', title: '動漫人物臨摹', desc: '選擇適合初學者的動漫人物姿勢參考圖，分析骨架、比例與動作後進行臨摹。' },
+      { week: 'W14', stage: '3', title: '建立原創角色', desc: '設計屬於自己的原創動漫角色。' },
+      { week: 'W15', stage: '3', title: '角色動作延伸', desc: '繼續建立各種姿勢動作與表情的角色繪製。' },
+      { week: 'W16', stage: '3', title: '角色表情與動態', desc: '持續深化原創角色的不同姿勢動作與表情變化。' },
+      { week: 'W17', stage: '4', title: '細節整理修飾', desc: '整理的動漫人物作品進行最後細節修飾。' },
+      { week: 'W18', stage: '4', title: '完整作品繪製', desc: '選擇較擅長的姿勢，完成一張包含人體結構、服裝與線條整理的動漫人物作品。' }
+    ];
+
+    const stageColors = {
+      '1': 'bg-[#FACC15] text-[#18181B]',
+      '2': 'bg-[#2563EB] text-white',
+      '3': 'bg-[#18181B] text-white',
+      '4': 'bg-[#10B981] text-white'
+    };
+
+    // 產生簡潔的 SVG 佔位圖
+    function getWeekSvg(week) {
+      return `
+        <svg viewBox="0 0 180 110" class="w-full h-full max-w-[160px]" fill="none">
+          <rect x="10" y="10" width="160" height="90" rx="8" stroke="#CBD5E1" stroke-width="2" stroke-dasharray="5 5"/>
+          <circle cx="90" cy="34" r="11" stroke="#18181B" stroke-width="2.2" fill="#FFFFFF"/>
+          <path d="M72 52 L108 52 L102 74 L78 74 Z" stroke="#18181B" stroke-width="2.2" fill="#FFFFFF"/>
+          <line x1="72" y1="54" x2="54" y2="70" stroke="#2563EB" stroke-width="2.5" stroke-linecap="round"/>
+          <line x1="108" y1="54" x2="126" y2="68" stroke="#2563EB" stroke-width="2.5" stroke-linecap="round"/>
+          <line x1="82" y1="74" x2="76" y2="96" stroke="#18181B" stroke-width="2.5" stroke-linecap="round"/>
+          <line x1="98" y1="74" x2="106" y2="96" stroke="#18181B" stroke-width="2.5" stroke-linecap="round"/>
+          <text x="20" y="28" fill="#64748B" font-size="11" font-weight="900">${week}</text>
+        </svg>
+      `;
+    }
+
+    // 渲染 18 週時間軸卡片
+    const weeksGrid = document.getElementById('weeksGrid');
+    function renderWeeks(filter = 'all') {
+      const filtered = filter === 'all' ? weeksData : weeksData.filter(w => w.stage === filter);
+      weeksGrid.innerHTML = filtered.map(item => `
+        <article class="bg-white rounded-2xl p-4 manga-box manga-card flex flex-col">
+          <div class="border-2 border-[#18181B] rounded-xl bg-[#F4F6F9] halftone-bg h-36 flex items-center justify-center mb-3 relative">
+            <span class="absolute top-2 left-2 px-2.5 py-0.5 text-xs font-black rounded sticker ${stageColors[item.stage]}">
+              ${item.week}
+            </span>
+            ${getWeekSvg(item.week)}
+          </div>
+          <h3 class="text-lg font-black mb-1.5">${item.title}</h3>
+          <p class="text-sm text-zinc-600 font-medium leading-relaxed flex-grow">${item.desc}</p>
+        </article>
+      `).join('');
+    }
+    renderWeeks();
+
+    // 階段頁籤切換
+    document.querySelectorAll('.stage-tab').forEach(btn => {
+      btn.addEventListener('click', () => {
+        document.querySelectorAll('.stage-tab').forEach(b => {
+          b.classList.remove('bg-[#2563EB]', 'text-white');
+          b.classList.add('bg-white', 'text-[#18181B]');
+        });
+        btn.classList.remove('bg-white', 'text-[#18181B]');
+        btn.classList.add('bg-[#2563EB]', 'text-white');
+        renderWeeks(btn.dataset.stage);
+      });
+    });
+
+    // 2. 前後對比滑桿互動
+    const compareContainer = document.getElementById('compareContainer');
+    const compareOverlay = document.getElementById('compareOverlay');
+    const compareHandle = document.getElementById('compareHandle');
+    let isDragging = false;
+
+    function updateSlider(clientX) {
+      const rect = compareContainer.getBoundingClientRect();
+      let percent = ((clientX - rect.left) / rect.width) * 100;
+      percent = Math.max(0, Math.min(100, percent));
+      compareOverlay.style.clipPath = `inset(0 ${100 - percent}% 0 0)`;
+      compareHandle.style.left = `${percent}%`;
+    }
+
+    compareHandle.addEventListener('mousedown', () => isDragging = true);
+    window.addEventListener('mouseup', () => isDragging = false);
+    window.addEventListener('mousemove', e => {
+      if (!isDragging) return;
+      updateSlider(e.clientX);
+    });
+
+    // 支援觸控滑動
+    compareContainer.addEventListener('touchstart', e => {
+      isDragging = true;
+      updateSlider(e.touches[0].clientX);
+    }, { passive: true });
+    window.addEventListener('touchend', () => isDragging = false);
+    window.addEventListener('touchmove', e => {
+      if (!isDragging) return;
+      updateSlider(e.touches[0].clientX);
+    }, { passive: true });
+
+    // 點擊容器直接移動
+    compareContainer.addEventListener('click', e => updateSlider(e.clientX));
+
+    // 3. 成果總覽頁籤切換
+    document.querySelectorAll('.result-tab').forEach(btn => {
+      btn.addEventListener('click', () => {
+        document.querySelectorAll('.result-tab').forEach(b => {
+          b.classList.remove('bg-[#2563EB]', 'text-white');
+          b.classList.add('bg-white', 'text-[#18181B]');
+        });
+        btn.classList.remove('bg-white', 'text-[#18181B]');
+        btn.classList.add('bg-[#2563EB]', 'text-white');
+
+        document.querySelectorAll('.result-panel').forEach(p => p.classList.add('hidden'));
+        document.getElementById(`tab-${btn.dataset.tab}`).classList.remove('hidden');
+      });
+    });
+
+    // 4. 手繪作品集畫廊與 Lightbox 放大檢視
+    const galleryItems = [
+      { tag: 'W1 初始紀錄', title: '初始全身測試稿', desc: '不看教學的第一次動漫人物全身挑戰。' },
+      { tag: 'W4 幾何練習', title: '胸腔與骨盆塊體練習', desc: '以方塊與圓柱建立立體空間感。' },
+      { tag: 'W10 動態突破', title: '行走與跑步姿勢臨摹', desc: '掌握重心轉移與四肢擺動幅度。' },
+      { tag: 'W12 結構修正', title: '前期作品重繪對比', desc: '修正頭身比與關節連接角度。' },
+      { tag: 'W14 原創設計', title: '原創角色設定稿', desc: '結合造型特徵與基礎比例設計。' },
+      { tag: 'W18 最終完稿', title: '完整動漫人物插畫', desc: '整合人體結構、服裝與線條整理。' }
+    ];
+
+    const galleryEl = document.getElementById('tab-gallery');
+    galleryEl.innerHTML = galleryItems.map((item, idx) => `
+      <button onclick="openLightbox(${idx})" class="text-left bg-white rounded-2xl p-3 manga-box manga-card group">
+        <div class="border-2 border-[#18181B] rounded-xl bg-[#F4F6F9] halftone-bg aspect-[4/3] flex items-center justify-center mb-3 relative overflow-hidden">
+          ${getWeekSvg(item.tag.split(' ')[0])}
+          <span class="absolute bottom-2 right-2 bg-white border-2 border-[#18181B] text-[11px] font-black px-2 py-0.5 rounded opacity-90 group-hover:bg-[#FACC15]">
+            點擊放大
+          </span>
+        </div>
+        <span class="inline-block bg-[#2563EB] text-white text-[11px] font-black px-2 py-0.5 rounded mb-1">${item.tag}</span>
+        <h4 class="font-black text-base">${item.title}</h4>
+      </button>
+    `).join('');
+
+    const lightboxModal = document.getElementById('lightboxModal');
+    window.openLightbox = function(index) {
+      const item = galleryItems[index];
+      document.getElementById('lightboxImage').innerHTML = getWeekSvg(item.tag.split(' ')[0]);
+      document.getElementById('lightboxTag').textContent = item.tag;
+      document.getElementById('lightboxTitle').textContent = item.title;
+      document.getElementById('lightboxDesc').textContent = item.desc;
+      lightboxModal.classList.remove('hidden');
+    };
+
+    document.getElementById('closeLightbox').addEventListener('click', () => {
+      lightboxModal.classList.add('hidden');
+    });
+    lightboxModal.addEventListener('click', (e) => {
+      if (e.target === lightboxModal) lightboxModal.classList.add('hidden');
+    });
+
+    // 5. 手機版選單開關
+    const mobileMenuBtn = document.getElementById('mobileMenuBtn');
+    const mobileMenu = document.getElementById('mobileMenu');
+    mobileMenuBtn.addEventListener('click', () => {
+      mobileMenu.classList.toggle('hidden');
+    });
+    mobileMenu.querySelectorAll('a').forEach(link => {
+      link.addEventListener('click', () => mobileMenu.classList.add('hidden'));
+    });
+  </script>
+</body>
+</html>
